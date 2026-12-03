@@ -1,0 +1,68 @@
+{
+  "manifestVersion": 2,
+  "id": "maxmind-minfraud",
+  "name": "MaxMind minFraud",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Screens orders with the MaxMind minFraud Score or Insights service and records an approve, review or reject verdict.",
+  "type": "App",
+  "category": "Security / Fraud",
+  "entryPoint": "Innovayse.Plugins.MinFraud.MinFraudPlugin",
+  "capabilities": [ "fraudScoring" ],
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "license": "Proprietary",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-maxmind-minfraud#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-maxmind-minfraud/issues",
+  "tags": [ "fraud", "security", "orders" ],
+  "showInIntegrations": true,
+  "integrationsCategory": "Fraud",
+  "settings": [
+    { "key": "accountId", "label": "settings.accountId", "type": "text", "required": true, "description": "settings.accountId.help" },
+    { "key": "licenseKey", "label": "settings.licenseKey", "type": "secret", "required": true, "description": "settings.licenseKey.help" },
+    { "key": "service", "label": "settings.service", "type": "select", "default": "score",
+      "options": [ { "value": "score", "label": "settings.service.score" }, { "value": "insights", "label": "settings.service.insights" } ] },
+    { "key": "reviewThreshold", "label": "settings.reviewThreshold", "type": "number", "default": "30", "min": 0, "max": 100, "description": "settings.reviewThreshold.help" },
+    { "key": "rejectThreshold", "label": "settings.rejectThreshold", "type": "number", "default": "75", "min": 0, "max": 100, "description": "settings.rejectThreshold.help" },
+    { "key": "hashEmail", "label": "settings.hashEmail", "type": "boolean", "default": "true", "description": "settings.hashEmail.help" }
+  ],
+  "api": {
+    "admin": [
+      { "method": "get", "path": "/screenings" },
+      { "method": "post", "path": "/invoices/{invoiceId}/screen", "rateLimit": "strict" },
+      { "method": "post", "path": "/connection/test", "rateLimit": "strict" }
+    ]
+  },
+  "ui": {
+    "slots": [
+      { "id": "screenings", "slot": "admin.client.panels", "view": "views/screenings.json", "title": "panel.title", "contextKeys": [ "clientId" ], "order": 50 }
+    ]
+  },
+  "locales": {
+    "en": {
+      "panel.title": "Fraud screening (minFraud)",
+      "columns.invoice": "Invoice",
+      "columns.verdict": "Verdict",
+      "columns.score": "Risk score",
+      "columns.reason": "Reason",
+      "columns.screenedAt": "Screened at",
+      "actions.testConnection": "Test connection",
+      "actions.testConnection.confirm": "This sends one minimal lookup to MaxMind and uses one query from the account. Continue?",
+      "settings.accountId": "Account ID",
+      "settings.accountId.help": "Your MaxMind account ID (digits only).",
+      "settings.licenseKey": "License key",
+      "settings.licenseKey.help": "A license key of that account with minFraud access. Stored as a secret and never shown again.",
+      "settings.service": "Service",
+      "settings.service.score": "minFraud Score",
+      "settings.service.insights": "minFraud Insights",
+      "settings.reviewThreshold": "Review from risk score",
+      "settings.reviewThreshold.help": "Orders scoring at or above this value are held for manual review.",
+      "settings.rejectThreshold": "Reject from risk score",
+      "settings.rejectThreshold.help": "Orders scoring at or above this value are rejected. Must be at least the review threshold.",
+      "settings.hashEmail": "Send email as MD5 hash",
+      "settings.hashEmail.help": "Send an MD5 hash of the lower-cased address and the domain instead of the plain address."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The plugin contract, pinned to one SDK release so a new SDK release never changes this plugin by surprise.
+         The plugin implements IFraudScoringPlugin (capability fraudScoring), which no released SDK has yet: it is on the
+         SDK's fraud-scoring branch and ships with the next SDK release, expected 3.19.0. Until that is on nuget.org the
+         restore needs the local feed in nuget.config. minHostVersion in plugin.json is the first host release that
+         ships that SDK (the SDK's PluginSdkHostReleases table has no row for it yet, so 0.12.0 is provisional).
+         Move both deliberately, with a CHANGELOG entry. -->
+    <PackageVersion Include="Hostpanel.Sdk" Version="[3.19.0]" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="8.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
+
+    <PackageVersion Include="FluentAssertions" Version="6.12.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="8.10.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

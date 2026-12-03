@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "blocks": [
+    { "kind": "header", "title": "panel.title",
+      "actions": [ { "kind": "action", "label": "actions.testConnection", "confirm": "actions.testConnection.confirm",
+                     "route": { "method": "post", "path": "/connection/test" } } ] },
+    { "kind": "table", "source": { "route": { "method": "get", "path": "/screenings" } },
+      "columns": [ { "field": "invoiceId", "label": "columns.invoice" },
+                   { "field": "verdict", "label": "columns.verdict", "format": "badge" },
+                   { "field": "riskScore", "label": "columns.score" },
+                   { "field": "reason", "label": "columns.reason" },
+                   { "field": "screenedAt", "label": "columns.screenedAt", "format": "datetime" } ] }
+  ]
+}
