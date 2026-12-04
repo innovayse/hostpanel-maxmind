@@ -4,6 +4,13 @@ All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-04
+
+### Added
+
+- The listing icon: the official MaxMind logo from the vendor's website, shipped as `assets/icon.png` and named
+  by `icon` in `plugin.json`, so the marketplace and the admin show it instead of the colour block.
+
 ## [1.0.1] - 2026-12-03
 
 ### Fixed

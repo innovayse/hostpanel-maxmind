@@ -56,10 +56,12 @@ jobs:
           cp "$out/Innovayse.Plugins.MinFraud.dll" dist/maxmind-minfraud/
           cp "$PROJECT_DIR/plugin.json" dist/maxmind-minfraud/
           cp CHANGELOG.md dist/maxmind-minfraud/
+          mkdir -p dist/maxmind-minfraud/assets
+          cp "$PROJECT_DIR/assets/icon.png" dist/maxmind-minfraud/assets/
           cp -r "$PROJECT_DIR/views" dist/maxmind-minfraud/
           count=$(find dist/maxmind-minfraud -type f | wc -l)
-          if [ "$count" -ne "$((3 + $(find "$PROJECT_DIR/views" -type f | wc -l)))" ]; then
-            echo "Expected the assembly, the manifest, the changelog and the views only, found $count files."
+          if [ "$count" -ne "$((4 + $(find "$PROJECT_DIR/views" -type f | wc -l)))" ]; then
+            echo "Expected the assembly, the manifest, the changelog, the icon and the views only, found $count files."
             exit 1
           fi
           if [ -e "$out/Hostpanel.Sdk.dll" ]; then
