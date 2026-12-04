@@ -6,8 +6,8 @@
     <AssemblyName>Innovayse.Plugins.MinFraud</AssemblyName>
     <RootNamespace>Innovayse.Plugins.MinFraud</RootNamespace>
 
-    <!-- Must equal "version" in plugin.json and the release tag (v1.0.0). -->
-    <Version>1.0.0</Version>
+    <!-- Must equal "version" in plugin.json and the release tag (v1.0.1). -->
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>
