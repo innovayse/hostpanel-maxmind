@@ -14,7 +14,7 @@
     <Company>Innovayse</Company>
     <Authors>Innovayse</Authors>
     <Copyright>Copyright (c) 2026 Innovayse</Copyright>
-    <RepositoryUrl>https://github.com/innovayse/hostpanel-maxmind-minfraud</RepositoryUrl>
+    <RepositoryUrl>https://github.com/innovayse/hostpanel-maxmind</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 </Project>
