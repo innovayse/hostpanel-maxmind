@@ -167,10 +167,12 @@ jobs:
           cp "$PROJECT_DIR/bin/Release/net8.0/Innovayse.Plugins.MinFraud.dll" "dist/$PLUGIN_ID/"
           cp "$PROJECT_DIR/plugin.json" "dist/$PLUGIN_ID/"
           cp CHANGELOG.md "dist/$PLUGIN_ID/"
+          mkdir -p "dist/$PLUGIN_ID/assets"
+          cp "$PROJECT_DIR/assets/icon.png" "dist/$PLUGIN_ID/assets/"
           cp -r "$PROJECT_DIR/views" "dist/$PLUGIN_ID/"
           count=$(find "dist/$PLUGIN_ID" -type f | wc -l)
-          if [ "$count" -ne "$((3 + $(find "$PROJECT_DIR/views" -type f | wc -l)))" ]; then
-            echo "Expected the assembly, the manifest, the changelog and the views only, found $count files."
+          if [ "$count" -ne "$((4 + $(find "$PROJECT_DIR/views" -type f | wc -l)))" ]; then
+            echo "Expected the assembly, the manifest, the changelog, the icon and the views only, found $count files."
             exit 1
           fi
 

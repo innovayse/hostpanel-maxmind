@@ -6,8 +6,8 @@
     <AssemblyName>Innovayse.Plugins.MinFraud</AssemblyName>
     <RootNamespace>Innovayse.Plugins.MinFraud</RootNamespace>
 
-    <!-- Must equal "version" in plugin.json and the release tag (v1.0.1). -->
-    <Version>1.0.1</Version>
+    <!-- Must equal "version" in plugin.json and the release tag (v1.0.2). -->
+    <Version>1.0.2</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="assets/icon.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="views\**\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
